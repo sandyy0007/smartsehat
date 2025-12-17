@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Patient - Connect Doctor</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <style>
+    body { font-family: Arial; max-width:800px; margin:20px auto; }
+    .box { border:1px solid #ddd; padding:12px; margin:8px 0; border-radius:6px;}
+    video { width:100%; max-height:360px; background:#000; }
+  </style>
+</head>
+<body>
+  <h2>Patient</h2>
+  <div class="box">
+    <label>Your name: <input id="pname" value="Patient A"></label><br/><br/>
+    <label>Specialty (ex: general, cardiology): <input id="specialty" value="general"></label><br/><br/>
+    <textarea id="question" placeholder="Describe symptoms..." rows=4 style="width:100%"></textarea><br/><br/>
+    <input type="file" id="file" accept="image/*"><br/><br/>
+    <button id="requestBtn">Request Doctor</button>
+    <div id="status"></div>
+  </div>
+
+  <div id="sessionArea" style="display:none" class="box">
+    <h3>Session with doctor: <span id="doctorName"></span></h3>
+    <div id="chat"></div>
+    <input id="msg" placeholder="Type message...">
+    <button id="sendMsg">Send</button>
+    <button id="endBtn">End Session</button>
+    <h4>Video</h4>
+    <video id="localVid" autoplay muted playsinline></video>
+    <video id="remoteVid" autoplay playsinline></video>
+  </div>
+
+<script>
+const s = io();
+let pc = null;
+let localStream = null;
+let connectedDoctorId = null;
+
+document.getElementById('requestBtn').onclick = async () => {
+  const name = document.getElementById('pname').value;
+  const specialty = document.getElementById('specialty').value;
+  const question = document.getElementById('question').value;
+  const fileEl = document.getElementById('file');
+  let imageBase64 = null;
+  if (fileEl.files.length) {
+    const b64 = await readFileAsBase64(fileEl.files[0]);
+    imageBase64 = b64;
+  }
+  // register patient info
+  s.emit('register-patient', { name });
+  s.emit('request-doctor', { specialty, questionText: question, imageBase64 });
+  document.getElementById('status').innerText = 'Request sent...';
+};
+
+s.on('request-sent', (data) => {
+  if (data.status === 'pending') document.getElementById('status').innerText = 'Waiting for doctor to accept...';
+  else document.getElementById('status').innerText = 'All doctors busy. You are queued.';
+});
+
+s.on('request-accepted', async ({ doctorSocketId, doctorName }) => {
+  document.getElementById('status').innerText = 'Doctor accepted: ' + doctorName;
+  connectedDoctorId = doctorSocketId;
+  document.getElementById('doctorName').innerText = doctorName;
+  document.getElementById('sessionArea').style.display = 'block';
+  // start local media
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+    document.getElementById('localVid').srcObject = localStream;
+    // create pc
+    pc = createPeer(async (remoteStream) => {
+      document.getElementById('remoteVid').srcObject = remoteStream;
+    }, (candidate) => {
+      s.emit('webrtc-ice', { to: connectedDoctorId, candidate });
+    });
+    // add tracks
+    localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+    // create offer
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    s.emit('webrtc-offer', { to: connectedDoctorId, sdp: offer });
+  } catch(err) {
+    console.error(err);
+    alert('Could not get media: ' + err.message);
+  }
+});
+
+s.on('webrtc-answer', async ({ from, sdp }) => {
+  if (!pc) return;
+  await pc.setRemoteDescription(sdp);
+});
+
+s.on('webrtc-offer', async ({ from, sdp }) => {
+  // patient shouldn't normally get offer; doctors send answer. But handle if needed.
+  if (!pc) {
+    pc = createPeer((remoteStream) => {
+      document.getElementById('remoteVid').srcObject = remoteStream;
+    }, (candidate) => {
+      s.emit('webrtc-ice', { to: from, candidate });
+    });
+  }
+  await pc.setRemoteDescription(sdp);
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  s.emit('webrtc-answer', { to: from, sdp: answer });
+});
+
+s.on('webrtc-ice', async ({ from, candidate }) => {
+  try {
+    if (pc && candidate) await pc.addIceCandidate(candidate);
+  } catch (e) { console.error(e); }
+});
+
+// chat
+document.getElementById('sendMsg').onclick = () => {
+  const txt = document.getElementById('msg').value;
+  if (!connectedDoctorId) return alert('No doctor connected');
+  s.emit('message', { to: connectedDoctorId, text: txt });
+  appendChat('You: ' + txt);
+  document.getElementById('msg').value = '';
+};
+s.on('message', ({ from, text }) => {
+  appendChat('Doctor: ' + text);
+});
+s.on('image', ({ from, base64 }) => {
+  const img = new Image();
+  img.src = 'data:image/png;base64,' + base64;
+  appendChatImage(img);
+});
+
+function appendChat(txt) {
+  const c = document.getElementById('chat');
+  const el = document.createElement('div');
+  el.innerText = txt;
+  c.appendChild(el);
+}
+function appendChatImage(img) {
+  const c = document.getElementById('chat');
+  c.appendChild(img);
+}
+
+document.getElementById('endBtn').onclick = () => {
+  if (connectedDoctorId) s.emit('end-session', { peerSocketId: connectedDoctorId });
+  cleanup();
+};
+s.on('session-ended', () => {
+  alert('Session ended by other side');
+  cleanup();
+});
+
+function cleanup() {
+  if (pc) { pc.close(); pc = null; }
+  if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+  connectedDoctorId = null;
+  document.getElementById('sessionArea').style.display = 'none';
+  document.getElementById('status').innerText = 'Session ended';
+}
+</script>
+</body>
+</html>

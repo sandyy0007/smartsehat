@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Login</title>
+    <link rel="stylesheet" href="css/style_login_patient.css" />
+</head>
+<body>
+    <!-- Include header -->
+    <div id="header-placeholder"></div>
+
+    <div class="container">
+        <h1>Patient Login</h1>
+        <form class="login-form">
+            <input type="email" placeholder="Email" required />
+            <input type="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="signup_patient.html">Sign Up</a></p>
+    </div>
+
+    <!-- Include footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/script_login_patient.js"></script>
+    <script>
+      // Load header and footer HTML
+      fetch('includes/header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').innerHTML = data;
+          feather.replace();
+        });
+      fetch('includes/footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('footer-placeholder').innerHTML = data;
+          feather.replace();
+        });
+    </script>
+
+</body>
+</html>
+ 
+
+
+

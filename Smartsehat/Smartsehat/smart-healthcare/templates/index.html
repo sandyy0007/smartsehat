@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Consent Layer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; }
+        .section { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; }
+        button { padding: 10px; margin: 5px; }
+        input { padding: 8px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Blockchain-based Consent & Audit Layer for Doctor–Patient Data Sharing</h1>
+        <p>This layer handles consent and audit for medical data sharing. Medical data remains off-chain with the patient.</p>
+
+        <div class="section">
+            <h2>Grant Consent</h2>
+            <input type="text" id="data" placeholder="Enter data to share" />
+            <input type="number" id="expiry" placeholder="Expiry timestamp" />
+            <button onclick="grantConsent()">Grant Consent</button>
+            <div id="grantResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>Revoke Consent</h2>
+            <input type="text" id="revokeData" placeholder="Enter data hash" />
+            <button onclick="revokeConsent()">Revoke Consent</button>
+            <div id="revokeResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>Verify Consent</h2>
+            <input type="text" id="verifyData" placeholder="Enter data hash" />
+            <button onclick="verifyConsent()">Verify Consent</button>
+            <div id="verifyResult"></div>
+        </div>
+    </div>
+
+    <script>
+        async function grantConsent() {
+            const data = document.getElementById('data').value;
+            const expiry = document.getElementById('expiry').value;
+            const response = await fetch('/grant_consent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data, expiry })
+            });
+            const result = await response.json();
+            document.getElementById('grantResult').innerText = JSON.stringify(result);
+        }
+
+        async function revokeConsent() {
+            const data = document.getElementById('revokeData').value;
+            const response = await fetch('/revoke_consent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data })
+            });
+            const result = await response.json();
+            document.getElementById('revokeResult').innerText = JSON.stringify(result);
+        }
+
+        async function verifyConsent() {
+            const data_hash = document.getElementById('verifyData').value;
+            const response = await fetch(`/verify_consent?data_hash=${data_hash}`);
+            const result = await response.json();
+            document.getElementById('verifyResult').innerText = JSON.stringify(result);
+        }
+    </script>
+</body>
+</html>

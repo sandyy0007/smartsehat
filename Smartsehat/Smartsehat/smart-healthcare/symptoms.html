@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Symptoms Checker</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style_symptoms.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title"><i class="fas fa-stethoscope"></i> Smart Symptoms Checker</h1>
+      <p class="hero-subtitle">Get instant suggestions based on your symptoms. Not a substitute for professional advice.</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Medicine Suggestion Section -->
+    <section class="medicine-section">
+      <div class="medicine-card">
+        <h2 class="section-title"><i class="fas fa-pills"></i> Medicine Suggestions</h2>
+        <p class="medicine-note">Select or type a symptom to get commonly suggested medicines.</p>
+
+        <div class="medicine-inputs">
+          <select id="symptomDropdown" class="medicine-select"></select>
+          <input type="text" id="symptomInputMed" class="medicine-input" placeholder="Or type symptom...">
+          <div class="button-group">
+            <button onclick="getSuggestion()" class="suggest-btn"><i class="fas fa-lightbulb"></i> Suggest</button>
+            <button onclick="clearResult()" class="clear-btn"><i class="fas fa-times"></i> Clear</button>
+          </div>
+        </div>
+        <div id="resultBox" class="result-box"></div>
+      </div>
+    </section>
+    
+<!-- Voice to text Section -->
+ 
+<section class="voice-section">
+    <h1>🎙️ Voice to Text (Web Speech API)</h1>
+    <button onclick="startRecognition()">Start Listening</button>
+    <p id="output">Say something...</p>
+  </section>
+
+    <!-- Contact Doctor Section -->
+    <section class="contact-doctor-section" style="margin-top: 40px;">
+      <div class="contact-doctor-card" style="background: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 30px; text-align: center;">
+        <h2 class="section-title"><i class="fas fa-user-md"></i> Contact Doctor</h2>
+        <p>Choose an option to contact your doctor:</p>
+        <div style="margin-top: 20px;">
+          <button id="voiceCallBtn" class="call-btn" style="margin-right: 20px;"><i class="fas fa-phone"></i> Voice Call</button>
+          <button id="videoCallBtn" class="call-btn"><i class="fas fa-video"></i> Video Call</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <div class="results" id="results" style="display: none;">
+      <div class="results-card">
+        <h2 class="results-title"><i class="fas fa-clipboard-list"></i> Suggestions:</h2>
+        <p id="resultsText">Based on your symptoms, we suggest...</p>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-section">
+      <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('voiceCallBtn').addEventListener('click', function() {
+      window.location.href = 'login_patient.html';
+    });
+    document.getElementById('videoCallBtn').addEventListener('click', function() {
+      window.location.href = 'login_patient.html';
+    });
+  </script>
+
+
+
+  <script src="js/script_symptoms.js"></script>
+<script>
+(function(){
+    if(!window.chatbase || window.chatbase("getState") !== "initialized") {
+        window.chatbase = (...arguments) => {
+            if(!window.chatbase.q) {
+                window.chatbase.q = []
+            }
+            window.chatbase.q.push(arguments)
+        };
+        window.chatbase = new Proxy(window.chatbase, {
+            get(target, prop) {
+                if(prop === "q") { return target.q }
+                return (...args) => target(prop, ...args)
+            }
+        })
+    }
+    const onLoad = function() {
+        const script = document.createElement("script");
+        script.src = "https://www.chatbase.co/embed.min.js";
+        script.id = "5pf832nZZJFnf_fPGX1bI";   // <- यही आपके chatbot का ID है
+        script.domain = "www.chatbase.co";
+        document.body.appendChild(script);
+    };
+    if(document.readyState === "complete") {
+        onLoad()
+    } else {
+        window.addEventListener("load", onLoad)
+    }
+})();
+</script>
+
+</body>
+</html>
+
+
+

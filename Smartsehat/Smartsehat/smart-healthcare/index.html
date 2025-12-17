@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Consent Layer - Blockchain-based Consent & Audit</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style_index.css">
+
+  <!-- Heroicons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: white;
+      padding: 60px 40px;
+    }
+    .hero-content h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .hero-content h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background-color: #ffffff;
+      color: #0077b6;
+      font-weight: bold;
+      padding: 12px 25px;
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background-color: #023e8a;
+      color: #ffffff;
+    }
+    .opening-hours {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 40px 20px;
+      margin: 40px 20px;
+      background-color: #d0e8f2;
+      border-radius: 15px;
+    }
+    .opening-hours h3 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Top Bar -->
+  <header>
+    <div class="bg-blue-600 text-white p-4 flex justify-between items-center">
+      <div class="font-semibold space-x-6 flex items-center">
+        <span class="flex items-center gap-2"><i data-feather="phone"></i>+91-1543558829</span>
+        <span class="flex items-center gap-2"><i data-feather="mail"></i> SmartSehat@example.com</span>
+      </div>
+      <div class="space-x-4 flex">
+        <a href="#" class="hover:scale-125 transform transition duration-300">
+          <i data-feather="facebook"></i>
+        </a>
+        <a href="#" class="hover:scale-125 transform transition duration-300">
+          <i data-feather="twitter"></i>
+        </a>
+        <a href="#" class="hover:scale-125 transform transition duration-300">
+          <i data-feather="linkedin"></i>
+        </a>
+      </div>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center space-x-4">
+            <div class="logo flex items-center">
+              <img src="Logo.jpeg" alt="SmartSehat Logo" class="h-10 w-auto rounded-md" />
+              <span class="ml-3 font-bold text-xl text-blue-600">SmartSehat</span>
+            </div>
+            <form class="flex items-center space-x-2">
+              <input type="text" placeholder="Search..." class="w-64 px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              <button type="submit" class="text-gray-700 hover:text-blue-600">
+                <i data-feather="search" class="w-5 h-5"></i>
+              </button>
+            </form>
+          </div>
+          <div class="flex space-x-6">
+            <a href="home.html" class="text-gray-700 hover:text-blue-600 font-semibold text-lg">Home</a>
+            <a href="about.html" class="text-gray-700 hover:text-blue-600 font-semibold text-lg">About</a>
+            <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-semibold text-lg">Contact</a>
+            <a href="role.html" class="text-gray-700 hover:text-blue-600 font-semibold text-lg">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content max-w-lg">
+      <h1><i data-feather="shield" class="inline-block mr-2"></i> WE PROVIDE</h1>
+      <h2><i data-feather="lock" class="inline-block mr-2"></i> BLOCKCHAIN-BASED CONSENT & AUDIT LAYER</h2>
+      <p class="mb-6 flex items-center gap-2">
+        <i data-feather="database"></i>
+        Secure patient-controlled consent for medical data sharing. No medical data on-chain, only hashes and audit logs.
+      </p>
+      <a href="#consent-section" id="consent-btn" class="btn-primary flex items-center gap-2">
+        <i data-feather="check-circle"></i> Manage Consent
+      </a>
+    </div>
+    <div class="hero-image max-w-md">
+      <img src="MediPulse.jpg" alt="Doctor Smiling" class="rounded-lg shadow-lg">
+    </div>
+  </section>
+
+  <!-- Opening Hours -->
+  <section class="opening-hours">
+    <div class="hours text-blue-900 max-w-sm">
+      <h3 class="flex items-center gap-2"><i data-feather="clock"></i> 24/7 Available</h3>
+      <ul class="space-y-2">
+          <li class="flex items-center gap-2">
+        <i data-feather="check-circle"></i> Grant consent for data sharing
+      </li>
+      <li class="flex items-center gap-2">
+        <i data-feather="x-circle"></i> Revoke consent anytime
+      </li>
+      <li class="flex items-center gap-2">
+        <i data-feather="eye"></i> Verify consent status
+      </li>
+      <li class="flex items-center gap-2">
+        <i data-feather="file-text"></i> Tamper-proof audit logs
+      </li>
+      </ul>
+    </div>
+    <div class="about text-blue-800 max-w-sm">
+      <h3 class="flex items-center gap-2"><i data-feather="info"></i> About Consent Layer</h3>
+      <p class="about-text">
+        The <strong>Medical Consent Layer</strong> is a blockchain-based system for secure patient-controlled consent in medical data sharing. Patients grant, revoke, and verify consent for data access. Medical data remains off-chain; only hashes and audit logs are stored on-chain for tamper-proof records.
+      </p>
+    </div>
+  </section>
+
+  <!-- Consent Management Section -->
+  <section id="consent-section" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-blue-900 mb-12">Manage Your Medical Data Consent</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Grant Consent -->
+        <div class="bg-blue-50 p-6 rounded-lg shadow-md text-center">
+          <i data-feather="check-circle" class="w-12 h-12 text-green-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold text-blue-900 mb-2">Grant Consent</h3>
+          <p class="text-gray-700 mb-4">Allow healthcare providers to access your medical data securely.</p>
+          <button class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition-colors">Grant Access</button>
+        </div>
+        <!-- Revoke Consent -->
+        <div class="bg-red-50 p-6 rounded-lg shadow-md text-center">
+          <i data-feather="x-circle" class="w-12 h-12 text-red-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold text-blue-900 mb-2">Revoke Consent</h3>
+          <p class="text-gray-700 mb-4">Withdraw access to your medical data at any time.</p>
+          <button class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700 transition-colors">Revoke Access</button>
+        </div>
+        <!-- Verify Consent -->
+        <div class="bg-yellow-50 p-6 rounded-lg shadow-md text-center">
+          <i data-feather="eye" class="w-12 h-12 text-yellow-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold text-blue-900 mb-2">Verify Consent</h3>
+          <p class="text-gray-700 mb-4">Check the current status of your data sharing permissions.</p>
+          <button class="bg-yellow-600 text-white px-6 py-2 rounded-md hover:bg-yellow-700 transition-colors">Check Status</button>
+        </div>
+      </div>
+      <div class="mt-12 text-center">
+        <p class="text-gray-600">All consent actions are recorded on the blockchain for transparency and immutability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Company Info -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold flex items-center gap-2">
+            <i data-feather="heart" class="text-red-400"></i>
+            SmartSehat
+          </h3>
+          <p class="text-blue-100 text-sm">
+            Blockchain-based consent and audit layer for secure medical data sharing. Patient-controlled access with tamper-proof logs.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <i data-feather="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <i data-feather="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <i data-feather="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <i data-feather="instagram" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-4">
+          <h4 class="text-lg font-semibold">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="text-blue-200 hover:text-white transition-colors">Home</a></li>
+            <li><a href="#consent-section" class="text-blue-200 hover:text-white transition-colors">Manage Consent</a></li>
+            <li><a href="#about" class="text-blue-200 hover:text-white transition-colors">About Layer</a></li>
+            <li><a href="contact.html" class="text-blue-200 hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="space-y-4">
+          <h4 class="text-lg font-semibold">Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center gap-2">
+              <i data-feather="stethoscope" class="w-4 h-4 text-blue-300"></i>
+              <a href="symptoms.html" class="text-blue-200 hover:text-white transition-colors">AI Diagnosis</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="video" class="w-4 h-4 text-blue-300"></i>
+              <a href="contact_doctor.html" class="text-blue-200 hover:text-white transition-colors">Video Consultation</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="phone" class="w-4 h-4 text-blue-300"></i>
+              <a href="hospitals.html" class="text-blue-200 hover:text-white transition-colors">Emergency Call</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-feather="file-text" class="w-4 h-4 text-blue-300"></i>
+              <a href="upload_reports.html" class="text-blue-200 hover:text-white transition-colors">Report Upload</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-4">
+          <h4 class="text-lg font-semibold">Contact Info</h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center gap-2">
+              <i data-feather="phone" class="w-4 h-4 text-blue-300"></i>
+              <span>+91-1543558829</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-feather="mail" class="w-4 h-4 text-blue-300"></i>
+              <span>SmartSehat@example.com</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-feather="map-pin" class="w-4 h-4 text-blue-300"></i>
+              <span>Jaipur , India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-blue-500 mt-8 pt-6">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-blue-200 text-sm flex items-center gap-2">
+            <i data-feather="copyright"></i>
+            2025 SmartSehat. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0 text-sm">
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script_index.js"></script>
+  <script src="js/script_language.js"></script>
+  <script>
+    feather.replace();
+
+    // Consent Management JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+      // Grant Consent Button
+      document.querySelector('.bg-green-600').addEventListener('click', async function() {
+        const data = prompt('Enter medical data to hash and grant consent for:');
+        if (data) {
+          const expiry = Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60; // 1 year from now
+          try {
+            const response = await fetch('/grant_consent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: data, expiry: expiry })
+            });
+            const result = await response.json();
+            alert('Consent granted! ' + (result.tx_hash ? 'Tx Hash: ' + result.tx_hash : result.message));
+          } catch (error) {
+            alert('Error granting consent: ' + error.message);
+          }
+        }
+      });
+
+      // Revoke Consent Button
+      document.querySelector('.bg-red-600').addEventListener('click', async function() {
+        const data = prompt('Enter medical data to revoke consent for:');
+        if (data) {
+          try {
+            const response = await fetch('/revoke_consent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: data })
+            });
+            const result = await response.json();
+            alert('Consent revoked! ' + (result.tx_hash ? 'Tx Hash: ' + result.tx_hash : result.message));
+          } catch (error) {
+            alert('Error revoking consent: ' + error.message);
+          }
+        }
+      });
+
+      // Verify Consent Button
+      document.querySelector('.bg-yellow-600').addEventListener('click', async function() {
+        const data = prompt('Enter medical data to verify consent for:');
+        if (data) {
+          const dataHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+          const hashArray = Array.from(new Uint8Array(dataHash));
+          const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+          try {
+            const response = await fetch('/verify_consent?data_hash=' + hashHex);
+            const result = await response.json();
+            alert('Consent Status: ' + (result.active ? 'Active' : 'Inactive') + ' (Expiry: ' + new Date(result.expiry * 1000).toLocaleString() + ')');
+          } catch (error) {
+            alert('Error verifying consent: ' + error.message);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+    

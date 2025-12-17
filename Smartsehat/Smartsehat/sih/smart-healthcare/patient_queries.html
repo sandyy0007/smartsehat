@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Queries - Doctor</title>
+    <link rel="stylesheet" href="css/style_patient_queries.css" />
+</head>
+<body>
+    <header>
+        <h1>💬 Patient Queries</h1>
+        <a href="dashboard_doctor.html" class="back-btn">← Back to Dashboard</a>
+    </header>
+    <div class="container">
+        <div class="filters">
+            <label for="date-filter">Filter by Date:</label>
+            <input type="date" id="date-filter">
+            <label for="urgency-filter">Urgency:</label>
+            <select id="urgency-filter">
+                <option>All</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+        </div>
+        <div class="queries-list">
+            <div class="query-card">
+                <div class="query-header">
+                    <h3><i class="icon">👤</i> Patient: John Doe</h3>
+                    <span class="urgency high"><i class="icon">🔴</i> High</span>
+                </div>
+                <p><i class="icon">📝</i> Query: I have been experiencing severe headaches for the past week.</p>
+                <small><i class="icon">📅</i> Date: 2023-10-01</small>
+                <button class="respond-btn"><i class="icon">💬</i> Respond</button>
+            </div>
+            <div class="query-card">
+                <div class="query-header">
+                    <h3><i class="icon">👤</i> Patient: Jane Smith</h3>
+                    <span class="urgency medium"><i class="icon">🟡</i> Medium</span>
+                </div>
+                <p><i class="icon">📝</i> Query: Feeling dizzy after meals.</p>
+                <small><i class="icon">📅</i> Date: 2023-10-02</small>
+                <button class="respond-btn"><i class="icon">💬</i> Respond</button>
+            </div>
+            <!-- More queries -->
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="js/script_patient_queries.js"></script>
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,6 @@
+- [x] Remove video call card from dashboard_patient.html
+- [x] Remove call-controls div from dashboard_patient.html
+- [x] Remove video call code from script_dashboard_patient.js
+- [x] Update TODO.md to mark video call tasks as undone
+- [x] Remove "Request Doctor" button from dashboard_patient.html
+- [x] Remove requestDoctorCall function and backend code from script_dashboard_patient.js

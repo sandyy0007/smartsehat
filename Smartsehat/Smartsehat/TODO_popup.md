@@ -1,0 +1,3 @@
+- [x] Add popup modal for incoming call in dashboard_doctor.html
+- [x] Update script_dashboard_doctor.js to show popup instead of section
+- [x] Make incoming call notification answerable with accept/decline buttons
